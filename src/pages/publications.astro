@@ -1,0 +1,325 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationEntry, { type PubEntry } from '../components/PublicationEntry.astro';
+import Icon from '../components/Icon.astro';
+import synced from '../data/synced-cv.json';
+import { SOCIAL_LINKS } from '../data/site';
+
+const papers = synced.publications.papers as PubEntry[];
+const preprints = synced.publications.preprints as PubEntry[];
+const datasets = synced.publications.datasets as PubEntry[];
+const patents = synced.publications.patents as PubEntry[];
+const contributed = synced.publications.contributed as PubEntry[];
+
+const selectedKeySet = new Set(synced.selectedKeys as string[]);
+const selectedPapers = papers.filter((p) => selectedKeySet.has(p.key));
+
+const pubStats = synced.pubStats;
+const scholarlyLinks = SOCIAL_LINKS.filter((s) =>
+  ['ORCID', 'Google Scholar', 'Semantic Scholar', 'PubMed'].includes(s.name)
+);
+
+const tabs = [
+  { id: 'papers', label: 'Peer-Reviewed', items: papers },
+  { id: 'preprints', label: 'Preprints', items: preprints },
+  { id: 'datasets', label: 'Datasets', items: datasets },
+  { id: 'patents', label: 'Patents', items: patents },
+  { id: 'contributed', label: 'Contributed Abstracts', items: contributed },
+];
+
+const allYears = Array.from(
+  new Set(
+    [...papers, ...preprints, ...datasets, ...patents, ...contributed]
+      .map((x) => x.year)
+      .filter((y) => y > 0)
+  )
+).sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="Publications"
+  description={`Peer-reviewed publications (${pubStats.papers ?? papers.length}), preprints, datasets, patent, and conference abstracts by Gabriel A. Devenyi.`}
+>
+  <section class="border-b border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-slate-950">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-400">
+            Scholarly Output
+          </p>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+            Publications
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+            Automatically synced from my Paperpile bibliographies in{' '}
+            <a
+              href="https://github.com/gdevenyi/curriculumvitae"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-accent-700 underline decoration-accent-700/30 underline-offset-4 hover:decoration-accent-700 dark:text-accent-400"
+            >
+              gdevenyi/curriculumvitae
+            </a>
+            . Citation metrics via OpenAlex ({pubStats.citedate ?? '2026'}).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          {scholarlyLinks.map((s) => (
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-accent-600/40 hover:text-accent-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-accent-400/40 dark:hover:text-accent-300"
+            >
+              <Icon name={s.icon} class="h-3.5 w-3.5" />
+              <span>{s.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- OpenAlex Bibliometrics Bar -->
+      <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        {[
+          { val: (pubStats.papers ?? papers.length).toLocaleString(), lbl: 'Peer-Reviewed' },
+          { val: (pubStats.citations ?? 0).toLocaleString(), lbl: 'Citations' },
+          { val: String(pubStats.hindex ?? '—'), lbl: 'h-index' },
+          { val: String(pubStats.itenindex ?? '—'), lbl: 'i10-index' },
+          { val: `${pubStats.first ?? 3} / ${pubStats.senior ?? 4}`, lbl: 'First / Senior' },
+          { val: String((pubStats.datasets ?? datasets.length) + (pubStats.preprints ?? preprints.length)), lbl: 'Preprints & Data' },
+        ].map((stat) => (
+          <div class="rounded-xl border border-slate-200 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-slate-900/70">
+            <p class="font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">
+              {stat.val}
+            </p>
+            <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400">{stat.lbl}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl space-y-12 px-4 pt-10 sm:px-6 lg:px-8">
+    <!-- Selected Papers (from cv-short) -->
+    <section aria-labelledby="selected-heading">
+      <details open class="group rounded-2xl border border-slate-200/90 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/50">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-400">
+              Highlights
+            </p>
+            <h2 id="selected-heading" class="mt-0.5 text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+              Selected Publications ({selectedPapers.length})
+            </h2>
+            <p class="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
+              All first-author and senior-author articles plus top-cited collaborative papers (matching my short CV).
+            </p>
+          </div>
+          <div class="flex shrink-0 items-center gap-2">
+            <a
+              href="#archive-heading"
+              data-jump-archive
+              class="hidden rounded-lg border border-accent-700/20 bg-accent-50 px-2.5 py-1 font-mono text-xs font-medium text-accent-800 transition-colors hover:bg-accent-100 sm:inline-flex dark:border-accent-400/25 dark:bg-accent-950/60 dark:text-accent-300 dark:hover:bg-accent-950"
+            >
+              Jump to full archive &darr;
+            </a>
+            <span class="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-xs text-slate-600 transition-colors group-hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+              <span class="group-open:hidden">Expand</span>
+              <span class="hidden group-open:inline">Collapse</span>
+            </span>
+          </div>
+        </summary>
+
+        <div class="space-y-3 border-t border-slate-200/80 p-5 pt-4 sm:p-6 dark:border-slate-800">
+          {selectedPapers.map((entry) => (
+            <PublicationEntry entry={entry} selected compact />
+          ))}
+        </div>
+      </details>
+    </section>
+
+    <!-- Full Searchable, Tabbed Archive -->
+    <section aria-labelledby="archive-heading">
+      <div class="flex flex-col gap-4 border-b border-slate-200/80 pb-5 dark:border-slate-800">
+        <div>
+          <h2 id="archive-heading" class="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+            Complete Archive
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Filter by category, year, title, co-author, journal, or DOI. Click <code>BibTeX</code> on any item to copy its citation.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Publication categories">
+          {tabs.map((tab, idx) => (
+            <button
+              type="button"
+              role="tab"
+              data-pub-tab={tab.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors',
+                idx === 0
+                  ? 'border-accent-700 bg-accent-700 text-white dark:border-accent-400 dark:bg-accent-400 dark:text-slate-950'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-700',
+              ]}
+            >
+              {tab.label}
+              <span class="ml-1.5 font-mono text-[11px] opacity-80">{tab.items.length}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Search + Year Filter -->
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="relative flex-1">
+            <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-slate-400">
+              <Icon name="search" class="h-4 w-4" />
+            </span>
+            <input
+              id="pub-search"
+              type="search"
+              placeholder="Search titles, authors, journals, DOIs..."
+              class="w-full rounded-lg border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-accent-400"
+            />
+          </div>
+
+          <select
+            id="pub-year"
+            aria-label="Filter by year"
+            class="rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-slate-700 focus:border-accent-600 focus:outline-none focus:ring-2 focus:ring-accent-600/20 sm:w-36 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:focus:border-accent-400"
+          >
+            <option value="all">All years</option>
+            {allYears.map((y) => (
+              <option value={String(y)}>{y}</option>
+            ))}
+          </select>
+
+          <p id="pub-count" class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">
+            Showing {papers.length} of {papers.length}
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab Panels -->
+      <div class="mt-6">
+        {tabs.map((tab, idx) => (
+          <div
+            data-pub-panel={tab.id}
+            class:list={['space-y-3', idx !== 0 && 'hidden']}
+          >
+            {tab.items.map((entry) => (
+              <PublicationEntry entry={entry} selected={selectedKeySet.has(entry.key)} />
+            ))}
+          </div>
+        ))}
+
+        <div
+          id="pub-empty"
+          class="hidden rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400"
+        >
+          No publications match your current filter. Try clearing the search or switching categories.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const tabBtns = Array.from(document.querySelectorAll('[data-pub-tab]'));
+      const panels = Array.from(document.querySelectorAll('[data-pub-panel]'));
+      const searchInput = document.getElementById('pub-search');
+      const yearSelect = document.getElementById('pub-year');
+      const countEl = document.getElementById('pub-count');
+      const emptyEl = document.getElementById('pub-empty');
+
+      const activeClasses = [
+        'border-accent-700',
+        'bg-accent-700',
+        'text-white',
+        'dark:border-accent-400',
+        'dark:bg-accent-400',
+        'dark:text-slate-950',
+      ];
+      const inactiveClasses = [
+        'border-slate-200',
+        'bg-white',
+        'text-slate-700',
+        'hover:border-slate-300',
+        'hover:bg-slate-50',
+        'dark:border-slate-800',
+        'dark:bg-slate-900',
+        'dark:text-slate-300',
+        'dark:hover:border-slate-700',
+      ];
+
+      let currentTab = 'papers';
+
+      function applyFilters() {
+        const query = (searchInput?.value || '').trim().toLowerCase();
+        const year = yearSelect?.value || 'all';
+        const activePanel = panels.find((p) => p.getAttribute('data-pub-panel') === currentTab);
+        if (!activePanel) return;
+
+        const items = Array.from(activePanel.querySelectorAll('[data-pub-item]'));
+        let shown = 0;
+        items.forEach((item) => {
+          const itemYear = item.getAttribute('data-year') || '';
+          const haystack = item.getAttribute('data-search') || '';
+          const yearMatch = year === 'all' || itemYear === year;
+          const textMatch = !query || query.split(/\s+/).every((tok) => haystack.includes(tok));
+          const visible = yearMatch && textMatch;
+          item.classList.toggle('hidden', !visible);
+          if (visible) shown++;
+        });
+
+        if (countEl) countEl.textContent = `Showing ${shown} of ${items.length}`;
+        if (emptyEl) emptyEl.classList.toggle('hidden', shown > 0);
+      }
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentTab = btn.getAttribute('data-pub-tab') || 'papers';
+          tabBtns.forEach((b) => {
+            const isMatch = b.getAttribute('data-pub-tab') === currentTab;
+            b.setAttribute('aria-selected', String(isMatch));
+            b.classList.remove(...(isMatch ? inactiveClasses : activeClasses));
+            b.classList.add(...(isMatch ? activeClasses : inactiveClasses));
+          });
+          panels.forEach((p) => {
+            p.classList.toggle('hidden', p.getAttribute('data-pub-panel') !== currentTab);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+      yearSelect?.addEventListener('change', applyFilters);
+      document.querySelector('[data-jump-archive]')?.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+      });
+
+      // Copy BibTeX buttons (delegated so both Selected and Archive work)
+      document.addEventListener('click', async (ev) => {
+        const btn = ev.target instanceof Element ? ev.target.closest('[data-copy-bib]') : null;
+        if (!btn) return;
+        const bib = btn.getAttribute('data-copy-bib') || '';
+        const span = btn.querySelector('span');
+        try {
+          await navigator.clipboard.writeText(bib);
+          if (span) {
+            const orig = span.textContent;
+            span.textContent = 'Copied!';
+            setTimeout(() => {
+              span.textContent = orig;
+            }, 1500);
+          }
+        } catch {
+          if (span) span.textContent = 'Copy failed';
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

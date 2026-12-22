@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-accent-50: #ecfeff;
+  --color-accent-100: #cffafe;
+  --color-accent-200: #a5f3fc;
+  --color-accent-300: #67e8f9;
+  --color-accent-400: #22d3ee;
+  --color-accent-500: #06b6d4;
+  --color-accent-600: #0891b2;
+  --color-accent-700: #0e7490;
+  --color-accent-800: #155e75;
+  --color-accent-900: #164e63;
+  --color-accent-950: #083344;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-200;
+  }
+
+  ::selection {
+    @apply bg-accent-200/80 text-slate-900 dark:bg-accent-700/60 dark:text-white;
+  }
+}
+
+.tech-grid-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.22) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.dark .tech-grid-bg {
+  background-image: radial-gradient(circle at 1px 1px, rgb(148 163 184 / 0.12) 1px, transparent 0);
+}
+
+.prose a {
+  @apply text-accent-700 underline decoration-accent-700/30 underline-offset-4 transition-colors hover:text-accent-600 hover:decoration-accent-600 dark:text-accent-400 dark:decoration-accent-400/35 dark:hover:text-accent-300;
+}
+
+.prose code:not(pre code) {
+  @apply rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.875em] font-normal text-slate-800 before:content-none after:content-none dark:bg-slate-800/90 dark:text-slate-200;
+}
+
+.prose img {
+  @apply mx-auto rounded-xl border border-slate-200 shadow-sm dark:border-slate-800;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}

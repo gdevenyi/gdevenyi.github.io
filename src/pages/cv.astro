@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import {
+  AWARDS,
+  EDUCATION,
+  EXPERIENCE,
+  JOURNAL_REVIEWS,
+  RESEARCH_INTERESTS,
+  SERVICE,
+  SUPERVISION,
+  TEACHING,
+} from '../data/cv';
+import synced from '../data/synced-cv.json';
+
+const pubStats = synced.pubStats;
+const swUser = synced.softwareStats.user;
+---
+
+<BaseLayout
+  title="Curriculum Vitæ"
+  description="Curriculum Vitae of Gabriel A. Devenyi, PhD — Experience, Education, Supervision, Awards, Teaching, Journal Reviews, Service, and downloadable PDFs."
+>
+  <section class="border-b border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-slate-950">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-400">
+            Curriculum Vitæ
+          </p>
+          <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+            Gabriel A. Devenyi, PhD
+          </h1>
+          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+            Douglas Neuroinformatics Platform &amp; Cerebral Imaging Centre · Douglas Research Centre, McGill University
+          </p>
+        </div>
+
+        <div class="no-print flex shrink-0 flex-wrap items-center gap-2">
+          <a
+            href="/files/cv.pdf"
+            class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-700 dark:bg-accent-500 dark:text-slate-950 dark:hover:bg-accent-400"
+          >
+            <Icon name="download" class="h-4 w-4" />
+            Full CV (PDF)
+          </a>
+          <a
+            href="/files/cv-short.pdf"
+            class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-600"
+          >
+            <Icon name="download" class="h-4 w-4" />
+            Short CV (PDF)
+          </a>
+          <a
+            href="https://github.com/gdevenyi/curriculumvitae"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 font-mono text-xs font-medium text-slate-700 transition-colors hover:border-accent-600/40 hover:text-accent-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-accent-400/40 dark:hover:text-accent-300"
+          >
+            <Icon name="github" class="h-4 w-4" />
+            LaTeX Source
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Summary Cards linking to full interactive pages -->
+      <div class="mt-7 grid gap-3 sm:grid-cols-3">
+        <a
+          href="/publications/"
+          class="group rounded-xl border border-slate-200 bg-slate-50/80 p-4 transition-colors hover:border-accent-600/40 hover:bg-white dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-accent-400/40"
+        >
+          <div class="flex items-center justify-between">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Publications
+            </p>
+            <Icon name="arrow-right" class="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-700 dark:group-hover:text-accent-300" />
+          </div>
+          <p class="mt-1.5 font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">
+            {pubStats.papers ?? 116} papers · {(pubStats.citations ?? 7683).toLocaleString()} citations
+          </p>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+            h-index {pubStats.hindex ?? 40} · {pubStats.preprints ?? 19} preprints · {pubStats.datasets ?? 22} datasets · {pubStats.patents ?? 1} patent
+          </p>
+        </a>
+
+        <a
+          href="/projects/"
+          class="group rounded-xl border border-slate-200 bg-slate-50/80 p-4 transition-colors hover:border-accent-600/40 hover:bg-white dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-accent-400/40"
+        >
+          <div class="flex items-center justify-between">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Research Software
+            </p>
+            <Icon name="arrow-right" class="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-700 dark:group-hover:text-accent-300" />
+          </div>
+          <p class="mt-1.5 font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">
+            {(swUser.mergedprs ?? 1445).toLocaleString()} merged PRs
+          </p>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+            {swUser.externalprs ?? 827} external PRs across {swUser.externalprojects ?? 123} open-source projects
+          </p>
+        </a>
+
+        <a
+          href="/talks/"
+          class="group rounded-xl border border-slate-200 bg-slate-50/80 p-4 transition-colors hover:border-accent-600/40 hover:bg-white dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-accent-400/40"
+        >
+          <div class="flex items-center justify-between">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+              Talks &amp; Abstracts
+            </p>
+            <Icon name="arrow-right" class="h-3.5 w-3.5 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-accent-700 dark:group-hover:text-accent-300" />
+          </div>
+          <p class="mt-1.5 font-mono text-lg font-bold tabular-nums text-slate-950 dark:text-white">
+            {pubStats.invited ?? 13} invited · {pubStats.contributed ?? 159} conference
+          </p>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+            Workshops, seminars, and 86+ mentored trainees
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl space-y-12 px-4 pt-12 sm:px-6 lg:px-8">
+    <!-- Profile & Research Interests -->
+    <section class="grid gap-8 lg:grid-cols-5">
+      <div class="lg:col-span-3">
+        <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+          Profile
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+          Neuroinformatics and research-computing lead with more than a decade of experience building the
+          software, platforms, and computing infrastructure behind brain-imaging research. I lead the
+          Douglas Neuroinformatics Platform and its development team, run the Linux/HPC environment of
+          the Cerebral Imaging Centre, and operate ChatDNP, an on-premises LLM service, at the Douglas
+          Research Centre (McGill University). My team is currently building LLM-assisted access to the
+          clinical data lake of the CIUSSS de l'Ouest-de-l'Île-de-Montréal. My open-source tools for image
+          registration, template construction, and morphometry — alongside core contributions to ANTs, ITK,
+          and MINC — are used by laboratories worldwide and support {pubStats.papers ?? 116} peer-reviewed
+          publications. I also co-founded Clinivance, which builds secure electronic data capture for
+          academic clinical research.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+          Research Interests
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-300">
+          {RESEARCH_INTERESTS.map((item) => (
+            <li class="flex items-start gap-2">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-600 dark:bg-accent-400"></span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Professional Experience -->
+    <section>
+      <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+        Professional Experience
+      </h2>
+      <div class="mt-5 space-y-4">
+        {EXPERIENCE.map((exp) => (
+          <div class="rounded-xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <div>
+                <h3 class="text-base font-semibold text-slate-950 dark:text-white">
+                  {exp.url ? (
+                    <a
+                      href={exp.url}
+                      target={exp.url.startsWith('http') ? '_blank' : undefined}
+                      rel={exp.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      class="hover:text-accent-700 dark:hover:text-accent-300"
+                    >
+                      {exp.org}
+                    </a>
+                  ) : (
+                    exp.org
+                  )}
+                </h3>
+                <p class="text-sm font-medium text-accent-800 dark:text-accent-300">{exp.role}</p>
+              </div>
+              <div class="text-left sm:text-right">
+                <p class="font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  {exp.period}
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">{exp.location}</p>
+              </div>
+            </div>
+            {exp.summary && (
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                {exp.summary}
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+        Education
+      </h2>
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {EDUCATION.map((edu) => (
+          <div class="rounded-xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-slate-950 dark:text-white">{edu.degree}</h3>
+              <span class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">{edu.date}</span>
+            </div>
+            <p class="mt-0.5 text-sm text-accent-800 dark:text-accent-300">
+              {edu.institution} · {edu.location}
+            </p>
+            <ul class="mt-3 space-y-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              {edu.details.map((d) => (
+                <li>{d}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Supervision & Teaching -->
+    <section class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+          Supervision &amp; Mentoring
+        </h2>
+        <div class="mt-4 space-y-3">
+          {SUPERVISION.map((s) => (
+            <div class="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-slate-950 dark:text-white">{s.org}</h3>
+                <span class="font-mono text-xs text-slate-500 dark:text-slate-400">{s.period}</span>
+              </div>
+              <p class="font-mono text-xs text-accent-700 dark:text-accent-400">{s.role}</p>
+              <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{s.summary}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+          Teaching Experience
+        </h2>
+        <div class="mt-4 space-y-3">
+          {TEACHING.map((t) => (
+            <div class="rounded-xl border border-slate-200/80 bg-white p-4 dark:border-slate-800 dark:bg-slate-900/60">
+              <div class="flex items-baseline justify-between gap-2">
+                <h3 class="text-sm font-semibold text-slate-950 dark:text-white">{t.org}</h3>
+                <span class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">{t.period}</span>
+              </div>
+              <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">{t.role}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Honours & Journal Reviews -->
+    <section class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+          Honours &amp; Awards
+        </h2>
+        <ul class="mt-4 divide-y divide-slate-200/70 rounded-xl border border-slate-200/80 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/60">
+          {AWARDS.map((a) => (
+            <li class="flex items-baseline justify-between gap-3 px-4 py-3 text-sm">
+              <div>
+                <p class="font-medium text-slate-900 dark:text-slate-100">{a.title}</p>
+                {a.detail && <p class="font-mono text-xs text-slate-500 dark:text-slate-400">{a.detail}</p>}
+              </div>
+              <span class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">{a.date}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+          Journal Peer Reviews
+        </h2>
+        <ul class="mt-4 divide-y divide-slate-200/70 rounded-xl border border-slate-200/80 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900/60">
+          {JOURNAL_REVIEWS.map((r) => (
+            <li class="flex items-baseline justify-between gap-3 px-4 py-2.5 text-sm">
+              <div class="min-w-0">
+                <span class="italic font-medium text-slate-900 dark:text-slate-100">{r.journal}</span>
+                <span class="ml-1.5 text-xs text-slate-500 dark:text-slate-400">({r.publisher})</span>
+              </div>
+              <span class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">{r.years}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Service -->
+    <section>
+      <h2 class="border-b border-slate-200/80 pb-2 text-lg font-bold tracking-tight text-slate-950 dark:border-slate-800 dark:text-white">
+        Service &amp; Leadership
+      </h2>
+      <div class="mt-4 grid gap-4 md:grid-cols-2">
+        {SERVICE.map((svc) => (
+          <div class="rounded-xl border border-slate-200/80 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+            <h3 class="text-sm font-semibold text-slate-950 dark:text-white">{svc.org}</h3>
+            <p class="font-mono text-xs text-slate-500 dark:text-slate-400">{svc.location}</p>
+            <ul class="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+              {svc.roles.map((r) => (
+                <li class="flex items-baseline justify-between gap-3">
+                  <span>{r.title}</span>
+                  <span class="shrink-0 font-mono text-[11px] text-slate-500 dark:text-slate-400">{r.period}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

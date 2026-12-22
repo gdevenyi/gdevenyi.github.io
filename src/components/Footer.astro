@@ -1,0 +1,112 @@
+---
+import { ORG_LINKS, SITE, SOCIAL_LINKS } from '../data/site';
+import synced from '../data/synced-cv.json';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const syncedDate = synced.syncedAt ? synced.syncedAt.slice(0, 10) : '';
+---
+
+<footer class="mt-20 border-t border-slate-200 bg-white/70 dark:border-slate-800/90 dark:bg-slate-900/40">
+  <div class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div>
+        <p class="text-sm font-semibold text-slate-900 dark:text-slate-100">{SITE.title}, PhD</p>
+        <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Neuroinformatics, research computing, and on-premises AI infrastructure in {SITE.location}.
+        </p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {SOCIAL_LINKS.map((s) => (
+            <a
+              href={s.href}
+              target={s.href.startsWith('http') ? '_blank' : undefined}
+              rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              aria-label={s.name}
+              title={s.name}
+              class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-600 transition-colors hover:border-accent-600/40 hover:text-accent-700 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-accent-400/40 dark:hover:text-accent-300"
+            >
+              <Icon name={s.icon} class="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Affiliations & Ventures
+        </p>
+        <ul class="mt-2.5 space-y-1.5 text-sm">
+          {ORG_LINKS.map((org) => (
+            <li>
+              <a
+                href={org.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-slate-600 transition-colors hover:text-accent-700 dark:text-slate-400 dark:hover:text-accent-300"
+              >
+                {org.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          Feeds & Resources
+        </p>
+        <ul class="mt-2.5 space-y-1.5 text-sm">
+          <li>
+            <a
+              href="/files/cv.pdf"
+              class="text-slate-600 transition-colors hover:text-accent-700 dark:text-slate-400 dark:hover:text-accent-300"
+            >
+              Curriculum Vitæ (Full PDF)
+            </a>
+          </li>
+          <li>
+            <a
+              href="/files/cv-short.pdf"
+              class="text-slate-600 transition-colors hover:text-accent-700 dark:text-slate-400 dark:hover:text-accent-300"
+            >
+              Short CV (PDF)
+            </a>
+          </li>
+          <li>
+            <a
+              href="/feed.xml"
+              class="inline-flex items-center gap-1.5 text-slate-600 transition-colors hover:text-accent-700 dark:text-slate-400 dark:hover:text-accent-300"
+            >
+              <Icon name="rss" class="h-3.5 w-3.5" />
+              RSS / Atom Feed
+            </a>
+          </li>
+          <li>
+            <a
+              href="/consulting/"
+              class="text-slate-600 transition-colors hover:text-accent-700 dark:text-slate-400 dark:hover:text-accent-300"
+            >
+              Research Computing Consulting
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-2 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800/80 dark:text-slate-500">
+      <p>&copy; {year} {SITE.title}. Built with Astro &amp; Tailwind CSS. Zero cookies, zero tracking.</p>
+      <p class="font-mono">
+        Synced with{' '}
+        <a
+          href="https://github.com/gdevenyi/curriculumvitae"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-slate-400/50 underline-offset-2 hover:text-slate-700 dark:hover:text-slate-300"
+        >
+          gdevenyi/curriculumvitae
+        </a>
+        {syncedDate && ` (${syncedDate})`}
+      </p>
+    </div>
+  </div>
+</footer>

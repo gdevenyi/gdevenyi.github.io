@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import synced from '../data/synced-cv.json';
+import { SUPERVISION, TEACHING } from '../data/cv';
+import type { PubEntry } from '../components/PublicationEntry.astro';
+
+const talks = synced.publications.invited as PubEntry[];
+---
+
+<BaseLayout
+  title="Talks & Teaching"
+  description="Invited presentations, workshops, teaching experience, and trainee mentoring by Gabriel A. Devenyi."
+>
+  <section class="border-b border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-slate-950">
+    <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-400">
+        Speaking, Education &amp; Mentorship
+      </p>
+      <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+        Talks &amp; Teaching
+      </h1>
+      <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Invited presentations, hands-on workshops, university courses, and technical mentoring across
+        research computing, neuroimaging pipelines, and open clinical data platforms.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-5xl space-y-14 px-4 pt-12 sm:px-6 lg:px-8">
+    <!-- Invited Talks -->
+    <section>
+      <div class="flex items-baseline justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+            Invited Presentations ({talks.length})
+          </h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            Synced automatically from <code>invited.bib</code> in <code>gdevenyi/curriculumvitae</code>.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-5 space-y-3">
+        {talks.map((talk) => (
+          <article class="rounded-xl border border-slate-200/90 bg-white p-5 transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-slate-500 dark:text-slate-400">
+                  <span>{talk.date || talk.year}</span>
+                  {talk.location && (
+                    <>
+                      <span>&middot;</span>
+                      <span>{talk.location}</span>
+                    </>
+                  )}
+                </div>
+                <h3 class="mt-1 text-base font-semibold leading-snug text-slate-950 dark:text-white">
+                  {talk.url ? (
+                    <a
+                      href={talk.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 transition-colors hover:text-accent-700 dark:hover:text-accent-300"
+                    >
+                      <span>{talk.title}</span>
+                      <Icon name="arrow-up-right" class="h-3.5 w-3.5 shrink-0 opacity-60" />
+                    </a>
+                  ) : (
+                    talk.title
+                  )}
+                </h3>
+                {talk.venue && (
+                  <p class="mt-1 text-sm text-slate-700 dark:text-slate-300">{talk.venue}</p>
+                )}
+                {talk.authors.length > 1 && (
+                  <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
+                    Presenters:{' '}
+                    {talk.authors.map((a, idx) => (
+                      <>
+                        {idx > 0 && ', '}
+                        {a.isSelf ? (
+                          <strong class="font-semibold text-slate-800 dark:text-slate-200">{a.name}</strong>
+                        ) : (
+                          a.name
+                        )}
+                      </>
+                    ))}
+                  </p>
+                )}
+              </div>
+
+              {talk.url && (
+                <a
+                  href={talk.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex shrink-0 items-center gap-1 self-start rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 transition-colors hover:border-accent-600/40 hover:text-accent-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:border-accent-400/40 dark:hover:text-accent-300"
+                >
+                  Materials
+                  <Icon name="arrow-up-right" class="h-3 w-3" />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Teaching Experience -->
+    <section>
+      <div class="border-b border-slate-200/80 pb-3 dark:border-slate-800">
+        <h2 class="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+          Teaching &amp; Workshops
+        </h2>
+      </div>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        {TEACHING.map((t) => (
+          <article class="flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+            <div>
+              <p class="font-mono text-xs text-accent-700 dark:text-accent-400">{t.period}</p>
+              <h3 class="mt-1.5 text-base font-semibold text-slate-950 dark:text-white">{t.org}</h3>
+              <p class="mt-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">{t.role}</p>
+              {t.description && (
+                <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  {t.description}
+                </p>
+              )}
+            </div>
+            <p class="mt-4 font-mono text-[11px] text-slate-500 dark:text-slate-400">{t.location}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Supervision & Mentoring -->
+    <section>
+      <div class="border-b border-slate-200/80 pb-3 dark:border-slate-800">
+        <h2 class="text-xl font-bold tracking-tight text-slate-950 dark:text-white">
+          Supervision &amp; Mentoring
+        </h2>
+      </div>
+
+      <div class="mt-5 grid gap-4 md:grid-cols-2">
+        {SUPERVISION.map((s) => (
+          <article class="rounded-xl border border-slate-200/90 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/60">
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-slate-950 dark:text-white">{s.org}</h3>
+              <span class="shrink-0 font-mono text-xs text-slate-500 dark:text-slate-400">{s.period}</span>
+            </div>
+            <p class="mt-0.5 font-mono text-xs text-accent-700 dark:text-accent-400">{s.role}</p>
+            <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{s.summary}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

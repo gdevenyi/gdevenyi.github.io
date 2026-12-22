@@ -1,2 +1,13 @@
-_site/
+# Build output
+dist/
+.astro/
 
+# Dependencies
+node_modules/
+
+# Logs & OS
+npm-debug.log*
+.DS_Store
+.env
+.env.*
+!.env.example
