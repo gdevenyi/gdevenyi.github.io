@@ -46,7 +46,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'dnp-ai',
     role: 'Project Lead',
     description:
-      'Open-source, multilingual web platform for administering remote and in-person clinical instruments, interactive cognitive tasks, and continuous research data collection.',
+      'Open-source web platform for clinical and research data collection. Runs clinical instruments and cognitive tasks online and in person, in multiple languages.',
     tags: ['TypeScript', 'Clinical EDC', 'Open Science'],
     featured: true,
   },
@@ -57,7 +57,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'dnp-ai',
     role: 'Project Lead',
     description:
-      'Web platform for managing, versioning, and sharing tabular research datasets with fine-grained, variable-level access control.',
+      'Web platform that versions, manages, and shares tabular research datasets with variable-level access control.',
     tags: ['TypeScript', 'Data Sharing', 'FAIR'],
   },
   {
@@ -66,8 +66,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'dnp-ai',
     role: 'Architect & Administrator',
     description:
-      'On-premises AI chat and OpenAI-compatible API service (Open WebUI) for the Douglas Research Centre network, keeping confidential and patient-related data strictly inside the institution (2× NVIDIA RTX A6000 GPUs, 500 GB RAM).',
-    tags: ['On-Prem LLM', 'Open WebUI', 'Privacy'],
+      'On-premises AI chat and OpenAI-compatible API service (Open WebUI) on the Douglas Research Centre network. Keeps confidential and patient data inside the institute on two NVIDIA RTX A6000 GPUs and 500 GB of RAM.',
+    tags: ['On-Premises LLM', 'Open WebUI', 'Privacy'],
     featured: true,
   },
   {
@@ -77,7 +77,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'dnp-ai',
     role: 'Maintainer',
     description:
-      'Production LLM inference engine fork powering ChatDNP: large Mixture-of-Experts models across Pascal, Ampere, and Blackwell GPUs, FP8/NVFP4 quantization, 8-bit KV cache, tensor parallelism, and speculative decoding.',
+      'Production fork of the FreeToken LLM inference engine that powers ChatDNP. Runs large Mixture-of-Experts models on Pascal, Ampere, and Blackwell GPUs with FP8/NVFP4 quantization, an 8-bit KV cache, tensor parallelism, and speculative decoding.',
     tags: ['CUDA', 'LLM Inference', 'MoE', 'Quantization'],
   },
   {
@@ -86,8 +86,8 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Technical Lead',
     status: 'In development (2026–present)',
     description:
-      'On-site LLM access to the hospital clinical data lake: reproducible SQL metadata extraction and ChatDNP-generated dictionaries spanning 6,000+ clinical variables, an agentic Open WebUI assistant with validated read-only SQL tools and audit logging, and synthetic EHR fixtures for off-network development.',
-    tags: ['Clinical Data', 'Agentic SQL', 'On-Prem LLM'],
+      'On-premises LLM tools for the hospital clinical data lake. Extracts SQL metadata into ChatDNP-generated dictionaries covering more than 6,000 variables, pairs an Open WebUI assistant with validated read-only SQL queries and audit logs, and uses synthetic EHR data for off-network work.',
+    tags: ['Clinical Data', 'Agentic SQL', 'On-Premises LLM'],
     featured: true,
   },
   {
@@ -97,8 +97,8 @@ export const PROJECTS: ProjectItem[] = [
     category: 'dnp-ai',
     role: 'Lead Developer',
     description:
-      'Ansible provisioning and configuration management for the Cerebral Imaging Centre Linux workstations, ZFS/NFS storage servers, Lmod software stacks, and Slurm HPC cluster.',
-    tags: ['Ansible', 'Slurm', 'ZFS', 'Linux HPC'],
+      'Ansible playbooks that provision and maintain Cerebral Imaging Centre Linux workstations, OpenZFS/NFS storage servers, Lmod modules, and the Slurm cluster.',
+    tags: ['Ansible', 'Slurm', 'OpenZFS', 'Linux HPC'],
   },
   {
     name: 'Douglas User Documentation',
@@ -108,7 +108,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'dnp-ai',
     role: 'Project Lead & Contributor',
     description:
-      'User handbook and operational documentation for researchers working on the Douglas Neuroinformatics Platform, HPC cluster, and on-premises services.',
+      'Handbook for researchers who use the Douglas Neuroinformatics Platform, HPC cluster, and on-premises services.',
     tags: ['Documentation', 'HPC', 'DNP'],
   },
   {
@@ -118,7 +118,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'dnp-ai',
     role: 'Lead Developer',
     description:
-      'Python Modbus TCP telemetry client for monitoring Cryomech cryogenic helium compressors on MRI scanner hardware.',
+      'Python Modbus TCP client that reads telemetry from Cryomech helium compressors on MRI scanners.',
     tags: ['Python', 'Modbus TCP', 'MRI Hardware'],
   },
 
@@ -130,7 +130,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Developer & Maintainer',
     description:
-      'Multi-level unbiased template construction and deformation-based morphometry (DBM) pipeline with optimized physical-space image pyramids and qbatch cluster execution for animal and human MRI.',
+      'Pipeline for multi-level unbiased template construction and deformation-based morphometry (DBM) on animal and human MRI. Uses optimized physical-space image pyramids and runs jobs through qbatch.',
     tags: ['ANTs', 'MRI Registration', 'DBM', 'Cross-Species'],
     featured: true,
   },
@@ -142,7 +142,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Core Contributor',
     description:
-      'Standardized rodent fMRI preprocessing, confound correction, and data-quality platform (published in Nature Communications).',
+      'Standardized preprocessing, confound-correction, and quality-control pipeline for rodent fMRI (published in Nature Communications).',
     tags: ['Python', 'Rodent fMRI', 'BIDS', 'Quality Control'],
   },
   {
@@ -152,7 +152,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Core Contributor',
     description:
-      'Multiple Automatically Generated Templates brain segmentation pipeline enabling high-precision neuroanatomical labelling from minimal manual atlases.',
+      'Brain segmentation pipeline that generates multiple templates automatically to label neuroanatomy from a small set of manual atlases.',
     tags: ['Segmentation', 'MINC', 'ANTs', 'Morphometry'],
   },
   {
@@ -162,7 +162,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Developer & Maintainer',
     description:
-      'Lightweight Python tool to execute arbitrary shell command lists in parallel across Slurm, SGE, PBS, LSF, and local multicore environments.',
+      'Python tool that runs shell command lists in parallel on Slurm, SGE, PBS, LSF, and local multi-core machines.',
     tags: ['Python', 'HPC', 'Slurm', 'PyPI'],
     note: synced.softwareStats.pypi?.qbatch?.month
       ? `${synced.softwareStats.pypi.qbatch.month.toLocaleString()} PyPI downloads/mo`
@@ -175,7 +175,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Maintainer',
     description:
-      'High-resolution manual neuroanatomical segmentations (hippocampus, striatum, thalamus, cerebellum, amygdala, white matter) and population averages in MNI space.',
+      'High-resolution manual segmentations of brain structures (hippocampus, striatum, thalamus, cerebellum, amygdala, white matter) and population averages in MNI space.',
     tags: ['Neuroanatomy', 'Atlases', 'MNI Space'],
   },
   {
@@ -185,7 +185,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Developer & Maintainer',
     description:
-      'Zero-dependency Bash library for parsing BIDS neuroimaging datasets into TSV-like structures for clean filtering and iteration inside shell pipelines.',
+      'Zero-dependency Bash library that parses BIDS datasets into TSV-like tables so shell pipelines can filter and loop over scans.',
     tags: ['Bash', 'BIDS', 'Neuroimaging'],
   },
   {
@@ -195,7 +195,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Developer & Maintainer',
     description:
-      'Automated multi-octave physical-space affine and SyN registration wrapper for MINC and NIfTI volumes generalized across species.',
+      'Wrapper for ANTs affine and SyN registration on MINC and NIfTI images across species, using multi-octave physical-space pyramids.',
     tags: ['ANTs', 'Registration', 'MINC', 'NIfTI'],
   },
   {
@@ -205,7 +205,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Developer & Maintainer',
     description:
-      'Longitudinal two-level deformation-based morphometry pipeline built on ANTs for tracking structural brain trajectories over time.',
+      'Longitudinal deformation-based morphometry pipeline built on ANTs to measure structural brain change over time.',
     tags: ['ANTs', 'Longitudinal MRI', 'DBM'],
   },
   {
@@ -215,7 +215,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Core Contributor',
     description:
-      'Python library and CLI converting raw Bruker ParaVision preclinical MRI studies to NIfTI and BIDS with preserved acquisition affines.',
+      'Python library and CLI that converts raw Bruker ParaVision MRI studies into NIfTI and BIDS while preserving acquisition affines.',
     tags: ['Python', 'Bruker MRI', 'BIDS', 'NIfTI'],
   },
   {
@@ -225,7 +225,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Developer & Maintainer',
     description:
-      'Python and Qt5 desktop GUI designed for rapid, reproducible visual quality control across large neuroimaging cohorts.',
+      'Python and Qt5 desktop app for fast, repeatable visual quality control of large MRI datasets.',
     tags: ['Python', 'Qt5', 'Quality Control'],
   },
   {
@@ -235,7 +235,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'neuroimaging',
     role: 'Lead Developer & Maintainer',
     description:
-      'Preprocessing, registration, tissue classification, brain extraction, and quality-control utilities complementing minc-toolkit and ANTs.',
+      'Scripts for MRI preprocessing, tissue classification, brain extraction, registration, and quality control with minc-toolkit and ANTs.',
     tags: ['MINC', 'MRI Preprocessing', 'Shell'],
   },
 
@@ -247,7 +247,7 @@ export const PROJECTS: ProjectItem[] = [
     role: 'Co-Founder & Chief Technology Officer',
     status: '2025–present',
     description:
-      'Canadian health-tech company delivering a modern, secure, cloud-hosted Electronic Data Capture (EDC) platform purpose-built for academic clinical researchers and trials.',
+      'Canadian company offering a cloud-hosted Electronic Data Capture (EDC) platform for academic clinical trials and research teams.',
     tags: ['Clinical EDC', 'Health Tech', 'CTO'],
     featured: true,
   },
@@ -258,7 +258,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'infra-commercial',
     role: 'Creator & Maintainer',
     description:
-      'One-step Ansible playbook deploying a complete, reproducible Ubuntu neuroimaging workstation with curated toolchains and environment modules.',
+      'Single-command Ansible playbook that sets up a reproducible Ubuntu neuroimaging workstation with curated tools and modules.',
     tags: ['Ansible', 'Ubuntu', 'Neuroimaging'],
   },
   {
@@ -268,7 +268,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'infra-commercial',
     role: 'Creator & Maintainer',
     description:
-      'Ansible playbook provisioning Ubuntu, Debian, and Arch Linux hosts with CernVM-FS (CVMFS) clients and Lmod software module integration.',
+      'Ansible playbook that installs CernVM-FS (CVMFS) clients and Lmod modules on Ubuntu, Debian, and Arch Linux hosts.',
     tags: ['Ansible', 'CVMFS', 'Lmod', 'HPC'],
   },
   {
@@ -278,7 +278,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'infra-commercial',
     role: 'Creator & Maintainer',
     description:
-      'Toolkit for provisioning, securing, and managing a Samba Active Directory domain controller on Ubuntu for multi-user lab networks.',
+      'Scripts to provision, secure, and run a Samba Active Directory domain controller on Ubuntu for multi-user lab networks.',
     tags: ['Samba AD', 'Linux', 'Identity'],
   },
 
@@ -290,7 +290,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'personal-ai',
     role: 'Creator',
     description:
-      'Web-based memory usage, KV-cache footprint, and token-throughput estimator for Hugging Face GGUF quantized models across consumer and datacentre GPUs.',
+      'Browser calculator that estimates VRAM use, KV-cache size, and token speed for Hugging Face GGUF models across consumer and datacentre GPUs.',
     tags: ['GGUF', 'LLM Sizing', 'Web Tool'],
   },
   {
@@ -300,7 +300,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'personal-ai',
     role: 'Creator',
     description:
-      'Data-free FFN dead-neuron, width-scaling, and super-weight outlier audit spanning 22 open-weight LLMs and 9 vision towers (157.8M neurons analyzed).',
+      'Data-free audit of dead FFN neurons, width scaling, and super-weight outliers across 22 open-weight LLMs and 9 vision towers (157.8M neurons).',
     tags: ['LLM Interpretability', 'PyTorch', 'Research'],
   },
   {
@@ -310,7 +310,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'personal-ai',
     role: 'Creator',
     description:
-      'Tames the rabble: live transcription, speaker diarization/identification, and real-time translation running completely locally with open models.',
+      'Local speech tool for live transcription, speaker diarization, speaker identification, and translation using open models.',
     tags: ['Local AI', 'ASR', 'Diarization'],
   },
   {
@@ -320,7 +320,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'personal-ai',
     role: 'Creator',
     description:
-      'Interactive browser-based MRI physics calculator exploring tissue signal and contrast behaviour across common pulse sequences.',
+      'Browser calculator that plots MRI tissue signal and contrast across common pulse sequences.',
     tags: ['MRI Physics', 'Interactive Web', 'Education'],
   },
   {
@@ -330,7 +330,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'personal-ai',
     role: 'Creator',
     description:
-      'Lightweight wrapper enabling seamless native invocation of containerized scientific executables inside Apptainer / Singularity images.',
+      'Wrapper script that lets you run executables inside Apptainer and Singularity containers as native commands.',
     tags: ['Apptainer', 'Containers', 'HPC'],
   },
   {
@@ -340,7 +340,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'personal-ai',
     role: 'Creator',
     description:
-      'Android home-screen widget and ongoing status notification tracking Claude subscription usage quotas in real time.',
+      'Android home-screen widget and notification that shows Claude subscription quota usage in real time.',
     tags: ['Android', 'Kotlin', 'AI Tooling'],
   },
   {
@@ -350,7 +350,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'personal-ai',
     role: 'Creator',
     description:
-      'Agentic developer workflows: automated GitHub PR draft-review generator for human editing alongside reusable agent skills for writing and testing Open WebUI Python tools.',
+      'Agent tools for developers: draft GitHub PR reviews for human editing, plus reusable agent skills that write and test Open WebUI Python tools.',
     tags: ['AI Agents', 'GitHub', 'Open WebUI'],
   },
 
@@ -362,7 +362,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'core-upstream',
     role: 'Core Contributor',
     description:
-      'Widely used C++/ITK biomedical image registration and segmentation toolkit. Long-standing contributor to registration stability, build systems, MINC interoperability, and multi-platform CI.',
+      'C++ and ITK toolkit for biomedical image registration and segmentation. I contribute registration fixes, build-system updates, MINC support, and cross-platform CI.',
     tags: ['C++', 'ITK', 'Image Registration'],
   },
   {
@@ -372,7 +372,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'core-upstream',
     role: 'Maintainer & Core Contributor',
     description:
-      'Core MINC neuroimaging software distribution, libraries, and cross-platform build system maintained for the Montreal Neurological Institute and neuroimaging community.',
+      'Core MINC neuroimaging libraries, tools, and build system for the Montreal Neurological Institute and the neuroimaging community.',
     tags: ['C/C++', 'CMake', 'MINC'],
   },
 ];

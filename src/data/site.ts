@@ -1,9 +1,9 @@
 export const SITE = {
   title: 'Gabriel A. Devenyi',
   shortTitle: 'Gabriel A. Devenyi',
-  tagline: 'Neuroinformatics, Research Computing & On-Premises AI Systems',
+  tagline: 'Neuroinformatics, Research Computing, and On-Premises AI',
   description:
-    'Gabriel A. Devenyi, PhD — Project Lead & Development Team Manager for the Douglas Neuroinformatics Platform, Research Computing Associate at the Cerebral Imaging Centre (McGill University), and Co-Founder & CTO of Clinivance.',
+    'Gabriel A. Devenyi, PhD. Project Lead for the Douglas Neuroinformatics Platform, Research Computing Associate at the Cerebral Imaging Centre (McGill University), and Co-Founder and CTO of Clinivance.',
   url: 'https://gabriel.devenyi.ca',
   locale: 'en-CA',
   location: 'Montréal, Québec, Canada',

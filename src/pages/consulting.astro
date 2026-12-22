@@ -7,49 +7,49 @@ const services = [
   {
     title: 'Hardware & Workstation Specification',
     items: [
-      'Server, compute node, and workstation sizing for neuroimaging, genomics, big data, and ML workloads',
-      'GPU workstation and server design for local inference and model training',
-      'Balanced CPU, RAM, NVMe scratch, and high-throughput networking topologies',
+      'Server, compute node, and workstation sizing for neuroimaging, genomics, large datasets, and ML workloads',
+      'GPU workstation and server sizing for local LLM inference and model training',
+      'Balanced CPU, RAM, NVMe scratch storage, and network design',
     ],
   },
   {
-    title: 'Storage & Access Control Architecture',
+    title: 'Storage & Access Control',
     items: [
-      'Reliable, redundant OpenZFS + NFS storage systems with automated snapshot versioning',
-      'Multi-user permissions, institutional security boundaries, and backup strategies',
-      'Centralized authentication and Samba Active Directory / SSO integration',
+      'Redundant OpenZFS and NFS storage with automated snapshots and version history',
+      'Multi-user permissions, security boundaries, and backup plans',
+      'Central authentication with Samba Active Directory and single sign-on',
     ],
   },
   {
-    title: 'HPC Clusters & Reproducible Software Stacks',
+    title: 'HPC Clusters & Reproducible Software',
     items: [
-      'Slurm cluster installation, queue tuning, and heterogeneous hardware integration',
-      'Lmod environment modules and CernVM-FS (CVMFS) software distribution to prevent silent upgrades',
-      'Automated Ansible provisioning (including NeuroAnsible and CVMFS-Ansible) for reproducible labs',
+      'Slurm cluster setup, queue tuning, and mixed-hardware integration',
+      'Lmod modules and CernVM-FS (CVMFS) software stacks that isolate versions and prevent silent upgrades',
+      'Automated Ansible setup, including NeuroAnsible and cvmfs-ansible',
     ],
   },
   {
-    title: 'On-Premises & Privacy-Preserving LLM Infrastructure',
+    title: 'On-Premises LLM Infrastructure',
     items: [
-      'Self-hosted AI chat and OpenAI-compatible API stacks (Open WebUI, vLLM / custom MoE inference)',
-      'Hardware sizing, quantization trade-offs, and air-gapped or hospital-network deployment',
-      'Keeping sensitive clinical and patient-related research data strictly inside institutional walls',
+      'Self-hosted AI chat and OpenAI-compatible API stacks (Open WebUI, vLLM, and MoE inference engines)',
+      'GPU sizing, quantization trade-offs, and air-gapped or hospital-network setup',
+      'Systems that keep patient and confidential research data inside your network',
     ],
   },
   {
     title: 'Pipeline Optimization & Grant Support',
     items: [
-      'Profiling and scaling neuroimaging and scientific pipelines across local clusters and national HPC',
-      'Technical resource justifications and scaling benchmarks for Digital Research Alliance of Canada (RAC) and major grant applications',
-      'Containerization with Apptainer / Singularity and Docker for portable reproducibility',
+      'Profiling and scaling neuroimaging and scientific pipelines on local clusters and national HPC',
+      'Scaling benchmarks and compute justifications for Digital Research Alliance of Canada (RAC) and grant applications',
+      'Packaging pipelines in Apptainer, Singularity, and Docker containers',
     ],
   },
   {
     title: 'Custom Scientific Software & Data Platforms',
     items: [
-      'Custom MRI, BIDS, and tabular research pipeline engineering built to specification',
-      'FAIR data workflows, automated QC tooling, and research data-sharing architectures',
-      'Ongoing remote or on-site systems advisory for research centres and independent laboratories',
+      'Custom MRI, BIDS, and tabular pipelines built to your specification',
+      'FAIR data workflows, quality-control tools, and controlled data sharing',
+      'Ongoing remote or on-site systems advice for research centres and independent labs',
     ],
   },
 ];
@@ -68,14 +68,14 @@ const services = [
         Research Computing &amp; Infrastructure Consulting
       </h1>
       <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        For more than a decade, I have designed, secured, and operated the hardware, storage, cluster,
-        and software infrastructure behind the Douglas Research Centre's Cerebral Imaging Centre (CIC)
-        and Douglas Neuroinformatics Platform (DNP) — a reliable, redundant Linux/HPC and on-premises
-        AI environment supporting dozens of researchers and clinical teams.
+        For more than ten years, I have designed, secured, and run the hardware, storage, cluster,
+        and software stack for the Cerebral Imaging Centre (CIC) and the Douglas Neuroinformatics
+        Platform (DNP). That Linux, HPC, and on-premises AI environment supports dozens of researchers
+        and clinical teams.
       </p>
       <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        I have replicated variants of this architecture — in whole or in part — for research laboratories
-        and imaging centres across <strong>Ontario</strong>, <strong>Québec</strong>, the <strong>United States</strong>,
+        I have built similar systems—in full or in part—for research labs and imaging centres in
+        <strong>Ontario</strong>, <strong>Québec</strong>, the <strong>United States</strong>,
         <strong>Germany</strong>, and <strong>Switzerland</strong>.
       </p>
 
@@ -107,7 +107,7 @@ const services = [
         Services
       </h2>
       <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
-        Practical, battle-tested engineering tailored to academic laboratories, imaging cores, and hospital research groups.
+        Practical systems engineering for academic labs, imaging cores, and hospital research groups.
       </p>
 
       <div class="mt-6 grid gap-4 md:grid-cols-2">
@@ -151,10 +151,9 @@ const services = [
             Clinivance Inc.
           </h2>
           <p class="mt-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            If your research team needs a turnkey, secure, cloud-hosted Electronic Data Capture (EDC)
-            platform for clinical trials and longitudinal studies — without managing servers yourself — I
-            co-founded <strong>Clinivance</strong> (where I serve as CTO) specifically to deliver modern
-            clinical data collection for academic and clinical research groups.
+            If your team needs hosted Electronic Data Capture (EDC) for clinical trials or longitudinal
+            studies without running your own servers, I co-founded <strong>Clinivance</strong> (where I
+            serve as CTO) to provide managed clinical data capture for academic research teams.
           </p>
         </div>
 
@@ -183,8 +182,8 @@ const services = [
         >
           {SITE.consultingEmail}
         </a>{' '}
-        to discuss your laboratory or institute's computing needs. Both on-site and remote engagements are
-        available; academic and clinical references are available upon request.
+        to discuss your lab's computing needs. I work on-site and remotely, and I provide academic and
+        clinical references on request.
       </p>
     </section>
   </div>

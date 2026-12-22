@@ -51,7 +51,7 @@ const allYears = Array.from(
             Publications
           </h1>
           <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-            Automatically synced from my Paperpile bibliographies in{' '}
+            Synced from my Paperpile bibliographies in{' '}
             <a
               href="https://github.com/gdevenyi/curriculumvitae"
               target="_blank"
@@ -60,7 +60,7 @@ const allYears = Array.from(
             >
               gdevenyi/curriculumvitae
             </a>
-            . Citation metrics via OpenAlex ({pubStats.citedate ?? '2026'}).
+            . Citation metrics come from OpenAlex ({pubStats.citedate ?? '2026'}).
           </p>
         </div>
 
@@ -113,7 +113,7 @@ const allYears = Array.from(
               Selected Publications ({selectedPapers.length})
             </h2>
             <p class="mt-1 text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-              All first-author and senior-author articles plus top-cited collaborative papers (matching my short CV).
+              All first-author and senior-author papers plus my most-cited collaborative papers (matching my short CV).
             </p>
           </div>
           <div class="flex shrink-0 items-center gap-2">
@@ -147,7 +147,7 @@ const allYears = Array.from(
             Complete Archive
           </h2>
           <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Filter by category, year, title, co-author, journal, or DOI. Click <code>BibTeX</code> on any item to copy its citation.
+            Filter by category, year, title, co-author, journal, or DOI. Select <code>BibTeX</code> on any entry to copy its citation.
           </p>
         </div>
 
@@ -220,7 +220,7 @@ const allYears = Array.from(
           id="pub-empty"
           class="hidden rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900/40 dark:text-slate-400"
         >
-          No publications match your current filter. Try clearing the search or switching categories.
+          No entries match this filter. Clear the search box or switch categories.
         </div>
       </div>
     </section>

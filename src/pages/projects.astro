@@ -18,27 +18,27 @@ const sections: { id: ProjectCategory; title: string; subtitle: string }[] = [
   {
     id: 'dnp-ai',
     title: 'Douglas Neuroinformatics Platform & Clinical AI',
-    subtitle: `Platforms, on-premises LLM infrastructure, and clinical data systems built with the DNP team (${dnpOrg?.repos ?? 50} public repositories).`,
+    subtitle: `Clinical data platforms, on-premises LLM services, and hospital data tools built by the DNP team (${dnpOrg?.repos ?? 50} public repositories).`,
   },
   {
     id: 'neuroimaging',
     title: 'CoBrA Lab Neuroimaging & Research HPC',
-    subtitle: 'Cross-species MRI registration, unbiased template building, morphometry, quality control, and cluster execution pipelines.',
+    subtitle: 'Cross-species MRI registration, unbiased templates, morphometry, quality control, and cluster job tools.',
   },
   {
     id: 'infra-commercial',
     title: 'Clinivance & Research Infrastructure',
-    subtitle: 'Commercial clinical EDC and turnkey Ansible/CVMFS/Lmod infrastructure toolkits deployed across academic laboratories.',
+    subtitle: 'Hosted clinical EDC and Ansible, CVMFS, and Lmod playbooks used by academic labs.',
   },
   {
     id: 'personal-ai',
     title: 'Personal AI / LLM & Interactive Web Tools',
-    subtitle: 'Local LLM inference sizing, dead-neuron interpretability audits, offline speech tools, MRI physics calculators, and developer workflows.',
+    subtitle: 'Local LLM sizing tools, dead-neuron audits, offline speech transcription, MRI physics calculators, and developer utilities.',
   },
   {
     id: 'core-upstream',
     title: 'Core & Upstream Open-Source Contributions',
-    subtitle: 'Long-standing maintainer and contributor roles across foundational biomedical imaging, Linux storage, and scientific computing projects.',
+    subtitle: 'Maintainer and contributor work across core medical imaging, Linux storage, and scientific computing projects.',
   },
 ];
 
@@ -59,8 +59,8 @@ const countByCategory = (id: ProjectCategory | 'all') =>
         Projects &amp; Open Source
       </h1>
       <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        From institutional clinical data platforms and on-premises LLM infrastructure to cross-species MRI
-        pipelines and upstream fixes across foundational scientific software.
+        Clinical data platforms, on-premises LLM services, cross-species MRI pipelines, and upstream
+        fixes across open-source scientific software.
       </p>
 
       <!-- Open Source Impact Bar -->
@@ -151,7 +151,7 @@ const countByCategory = (id: ProjectCategory | 'all') =>
                 </a>
               </div>
               <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Click any project below to inspect merged pull requests directly on GitHub.
+                Select a project to view my merged pull requests on GitHub.
               </p>
               <div class="mt-4 flex flex-wrap gap-2">
                 {UPSTREAM_CONTRIBUTIONS.map((up) => (

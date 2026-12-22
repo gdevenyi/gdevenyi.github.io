@@ -1,43 +1,43 @@
 # gabriel.devenyi.ca
 
-Source repository for [gabriel.devenyi.ca](https://gabriel.devenyi.ca), built with **Astro** and **Tailwind CSS** and deployed to GitHub Pages via GitHub Actions.
+Source for [gabriel.devenyi.ca](https://gabriel.devenyi.ca). Built with **Astro** and **Tailwind CSS**, and deployed to GitHub Pages with GitHub Actions.
 
-## How Data Stays Fresh
+## Data Sync
 
-Publications, invited presentations, bibliometrics, software stats, and CV PDFs are sourced automatically from [`gdevenyi/curriculumvitae`](https://github.com/gdevenyi/curriculumvitae):
+Publications, invited talks, bibliometrics, software stats, and CV PDFs come from [`gdevenyi/curriculumvitae`](https://github.com/gdevenyi/curriculumvitae):
 
-- `scripts/sync-data.mjs` fetches the Paperpile-exported `.bib` files (`papers.bib`, `preprints.bib`, `datasets.bib`, `patents.bib`, `invited.bib`, `contributed.bib`), `pub_stats.tex`, `software_stats.tex`, `cv.pdf`, and `cv-short.pdf`, plus GitHub metadata for featured personal/consulting repositories.
-- Committed snapshots (`src/data/synced-cv.json` and `public/files/*.pdf`) provide an offline fallback so local and CI builds never fail if an upstream fetch is unavailable.
-- `.github/workflows/deploy.yml` runs on every push to `master`, weekly on Mondays (`06:15 UTC`), and on manual `workflow_dispatch`.
+- `scripts/sync-data.mjs` downloads the Paperpile `.bib` files (`papers.bib`, `preprints.bib`, `datasets.bib`, `patents.bib`, `invited.bib`, `contributed.bib`), `pub_stats.tex`, `software_stats.tex`, `cv.pdf`, and `cv-short.pdf`, plus GitHub metadata for featured personal and consulting repositories.
+- Committed snapshots (`src/data/synced-cv.json` and `public/files/*.pdf`) act as an offline fallback, so local and CI builds pass even if a remote fetch fails.
+- `.github/workflows/deploy.yml` runs on every push to `master`, every Monday at `06:15 UTC`, and on manual `workflow_dispatch`.
 
 ## Local Development
 
 ```bash
 npm install
-npm run sync      # optional: refresh from gdevenyi/curriculumvitae & GitHub
+npm run sync      # refresh data from gdevenyi/curriculumvitae and GitHub
 npm run dev       # start local dev server at http://localhost:4321
-npm run check     # TypeScript & Astro diagnostics
-npm run build     # production static build to ./dist
+npm run check     # run TypeScript and Astro checks
+npm run build     # build static site to ./dist
 npm run preview   # preview ./dist locally
 ```
 
-## Writing New Posts
+## Add a Post
 
-Add a Markdown file under `src/content/posts/` with frontmatter:
+Create a Markdown file in `src/content/posts/` with this frontmatter:
 
 ```yaml
 ---
 title: "Post Title"
 date: 2026-12-21
 permalink: "2026/12/post-slug"
-description: "Short summary shown on the archive page and RSS feed."
+description: "Short summary for the archive page and RSS feed."
 tags:
   - neuroimaging
 ---
 ```
 
-The RSS feed at `/feed.xml` updates automatically (keeping [`gdevenyi/gdevenyi`](https://github.com/gdevenyi/gdevenyi)'s daily blog-post workflow in sync).
+The RSS feed at `/feed.xml` updates on the next build and feeds [`gdevenyi/gdevenyi`](https://github.com/gdevenyi/gdevenyi)'s daily blog-post workflow.
 
-## Cutover to GitHub Actions Pages
+## GitHub Pages Configuration
 
-When merging the `redesign/astro` branch to `master`, switch the repository's GitHub Pages source from **Deploy from a branch** to **GitHub Actions** (Repository **Settings → Pages → Build and deployment → Source: GitHub Actions**, or via CLI: `gh api -X PUT repos/gdevenyi/gdevenyi.github.io/pages -f build_type=workflow`).
+This repository deploys with GitHub Actions (`build_type: workflow` under **Settings → Pages → Build and deployment → Source: GitHub Actions**).

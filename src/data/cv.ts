@@ -44,11 +44,11 @@ export interface ServiceItem {
 
 export const RESEARCH_INTERESTS = [
   'Reproducible neuroimaging pipelines and research software engineering',
-  'Image registration, unbiased template construction, and morphometry across species (mouse, rat, non-human primate, human)',
-  'Quality control and standardization of MRI preprocessing',
-  'Research data platforms: electronic data capture, controlled data sharing, FAIR and BIDS data',
-  'High-performance and secure research computing, including self-hosted LLM infrastructure',
-  'On-site LLM tools for hospital clinical data: data dictionaries and agentic data-lake queries',
+  'Image registration, unbiased template construction, and morphometry across mice, rats, non-human primates, and humans',
+  'Quality control and standardization for MRI preprocessing',
+  'Research data platforms: electronic data capture, controlled sharing, and FAIR/BIDS datasets',
+  'Secure, high-performance research computing, including on-premises LLM infrastructure',
+  'On-premises LLM tools for hospital clinical data: data dictionaries and agentic SQL queries',
 ];
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -60,7 +60,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     current: true,
     url: 'https://douglasneuroinformatics.ca',
     summary:
-      'Lead a team of 8 full-stack developers, scientific programmers, and system administrators building OpenDataCapture, DataBank, ChatDNP (on-premises LLM service), hospital clinical data lake LLM tooling, and institute-wide HPC/research computing infrastructure.',
+      'Lead eight full-stack developers, scientific programmers, and system administrators. Build and operate OpenDataCapture, DataBank, ChatDNP (on-premises LLM service), hospital clinical data lake LLM tools, and institute-wide HPC infrastructure.',
   },
   {
     org: 'Cerebral Imaging Centre, Douglas Mental Health University Institute',
@@ -70,7 +70,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     current: true,
     url: 'https://douglas.research.mcgill.ca/cerebral-imaging-centre',
     summary:
-      'Architect and maintain the Linux workstations, ZFS/NFS storage, Lmod software environment, and Slurm HPC cluster supporting neuroimaging research across the CIC and CoBrA Laboratory.',
+      'Design and run the Linux workstations, OpenZFS/NFS storage, Lmod software environment, and Slurm cluster for the CIC and CoBrA Lab.',
   },
   {
     org: 'McGill University, Department of Psychiatry',
@@ -88,7 +88,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     current: true,
     url: 'https://clinivance.com',
     summary:
-      'Co-founded Clinivance to deliver secure, cloud-hosted Electronic Data Capture (EDC) tailored for academic clinical researchers and clinical trials.',
+      'Co-founded Clinivance to offer cloud-hosted Electronic Data Capture (EDC) for academic clinical trials and research teams.',
   },
   {
     org: 'Gabriel Devenyi Consulting',
@@ -98,7 +98,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     current: true,
     url: '/consulting/',
     summary:
-      'Design and deploy reproducible Linux/HPC infrastructure, Ansible/CVMFS/Lmod workstation stacks, Slurm clusters, and neuroimaging pipelines for academic labs across Canada, the US, and Europe.',
+      'Design and set up Linux/HPC clusters, OpenZFS storage, Ansible/CVMFS/Lmod workstation stacks, and neuroimaging pipelines for labs across Canada, the United States, and Europe.',
   },
   {
     org: 'McMaster University',
@@ -140,14 +140,14 @@ export const SUPERVISION = [
     role: 'Development Team Manager',
     period: '2022 – Present',
     summary:
-      'Supervise a multidisciplinary team of 8 full-stack developers, scientific programmers, and system administrators.',
+      'Supervise eight full-stack developers, scientific programmers, and system administrators.',
   },
   {
     org: 'CoBrA Laboratory',
     role: 'Research Computing Associate',
     period: '2014 – Present',
     summary:
-      'Technical and methodological mentoring in image processing, reproducible pipelines, and research computing across 86+ trainees: 5 postdoctoral fellows, 22 PhD students (including 3 visiting), 27 MSc students, and 32 BSc students (currently 12 PhD, 3 MSc, and 5 BSc students).',
+      'Mentor trainees in image processing, reproducible pipelines, and research computing. Supervised more than 86 trainees: 5 postdoctoral fellows, 22 PhD students (including 3 visiting), 27 MSc students, and 32 BSc students (now 12 PhD, 3 MSc, and 5 BSc students).',
   },
 ];
 
@@ -158,15 +158,15 @@ export const TEACHING: TeachingItem[] = [
     role: 'Instructor — CIC Software Seminar Series',
     period: '2014 – Present',
     description:
-      'Recurring hands-on seminars covering Linux, shell scripting, Git, HPC cluster usage, containers, image processing pipelines, and reproducible computing.',
+      'Regular hands-on seminars on Linux, shell scripting, Git, Slurm clusters, containers, MRI pipelines, and reproducible computing.',
   },
   {
     org: 'Software Carpentry',
     location: 'Online & International Workshops',
-    role: 'Certified Volunteer Instructor (and shell-novice Maintainer, 2014–2022)',
+    role: 'Certified Volunteer Instructor (shell-novice Maintainer, 2014–2022)',
     period: '2012 – Present',
     description:
-      'Taught intensive two-day scientific computing workshops at universities across Canada and the United States, and co-maintained the foundational Unix Shell curriculum.',
+      'Taught two-day scientific computing workshops at universities across Canada and the United States, and co-maintained the Unix Shell lesson.',
   },
   {
     org: 'McMaster University',
